@@ -3,8 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>My order list &amp; Savings overview</title>
+  <title>Shop list</title>
+
+  <!-- iOS Safari Home Screen / PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Shop list" />
+  <meta name="theme-color" content="#F8F9FA" />
+
+  <!-- Embedded 180x180 PNG App Icon for iOS Home Screen & Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEWElEQVR42u3cMW7bMBQGYIfQkgN0TtZk6VQkh+h5eoieJ4cw0KmLZ+85QNcOAYoicGyFlijyve/fmsaByPfpURJt39w9PO1ETqWYAoFD4BA4BA6BQ+AQOAQOgUPgEIFD4BA4BA6BQ+CQMTJ1dTTHw15J7h+fOzmSm83fJghEt1A2w8FE/0pa42BiICWFjLHScg4bdQ4sRmwhhQwtZJvOgcXQLaSQoYW0xkFGAB+FDD7a4SAjjI9CBh8tcJARzIcte1kfh7YRr3kUMviwrMgWOLSNqM2jkMHHR5nM4JmNq+T0JyBm/lpCKFdt2Y84X1ducKcacqLOscj7Ht7+SJIuUsjY/K8FXFZGOXtWLWTsSQjeOdY+xWO3kEIGH+lwtKxZVB+VdyvBLtdPDidSyY+HfcVwYt7KzpyI88T//e+cv3b/+Bzv/rbklHE87OfXcuYvx1tcMm7Z153iCR+fR8Nx8fS9psYXXxuseRQy+LCsLLYu5FlfChl8xMfRTz8Ps7Kk6BxrnOgZmod3n0t0HL118hgrS/zOsV7/D7+yWFYEDoFD4JAWCfJ+jq2uDWNfk+ocEqhzvL7cjjvdX77/gYOJC6MYQsmExYaD6pxIIcPoxuscsVkM0UIKGcbrVlZC4MjWNroddTFHxm5ZkcHvVqpPnW8/vv7/z18/f7c/+EWO4fXltp87lwid411VTv4kwzHAsZtZg5a16eEYguOoWFPOz36b2ix+DP1clrogFTgEDoFD4LiU888S2jzt6OEY4Pjc7LesSg/HAMfc2rSvSg/HsHiCfDShh0oE0OCCVOAQOASOfjPW55TgaC0jqg84lukZIX3AsdhqEs8HHEteZwTzAcfCV6CRfMCx/L1JGB9wLJ8wH72BY+G2EelDWXCQAQcZcJABBxlwjCAjcIoCX/nCwN8ZUTLIqPBBRnAc1bumZATHUb1rSkZwHNW7pmQEx1G9a0pGcBzVu6ZkxMcxs3h197fZvukw4LJS4SPzY9B0F6Sf8kFGulvZBdeXtN+bG/kh2CJFzfyNysEfn19Z2swydhk23pIXGI5VfFCV5f0cn600GbtUb/aZX28y0uGYWXUykuK4WHsyUuM4KeDtJ2S8y5Rz2B/5kOydQ+CQQDiSf0ikw3nQOQQOGR2HlaWrGdA5ZBwcmZtHb2OvxHH/+MzHQKOuq5dlRUbDka159DneqfP5Cr/l0fNpUN85Vr3sSNJC2oyuulLTKDMYrIUMgX4abjaHVjJWI7y5e3i65vXHw95Vfc+5ZvV3KytwSHscbe5ZZJPqlM2PQPqUYVmR9XFoHvHaxpKdg49gMiwr0gqH5hGpbSzfOfgII2OVZYWPGDLWuubgI4CMFS9I+Rhdxrp3K3wMLWN3/Zb9nNjWH/T0KwHGQMbAnUMLGfRkKyFHRcZ4nUMXGeu82gwHJf332u1xgNLt4tsXDukqtuwFDoFD4BA4BA6BQ+AQOAQOgUMEDoFD4BA4BA7pK38Bb/rLhrgx9A4AAAAASUVORK5CYII=" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEWElEQVR42u3cMW7bMBQGYIfQkgN0TtZk6VQkh+h5eoieJ4cw0KmLZ+85QNcOAYoicGyFlijyve/fmsaByPfpURJt39w9PO1ETqWYAoFD4BA4BA6BQ+AQOAQOgUPgEIFD4BA4BA6BQ+CQMTJ1dTTHw15J7h+fOzmSm83fJghEt1A2w8FE/0pa42BiICWFjLHScg4bdQ4sRmwhhQwtZJvOgcXQLaSQoYW0xkFGAB+FDD7a4SAjjI9CBh8tcJARzIcte1kfh7YRr3kUMviwrMgWOLSNqM2jkMHHR5nM4JmNq+T0JyBm/lpCKFdt2Y84X1ducKcacqLOscj7Ht7+SJIuUsjY/K8FXFZGOXtWLWTsSQjeOdY+xWO3kEIGH+lwtKxZVB+VdyvBLtdPDidSyY+HfcVwYt7KzpyI88T//e+cv3b/+Bzv/rbklHE87OfXcuYvx1tcMm7Z153iCR+fR8Nx8fS9psYXXxuseRQy+LCsLLYu5FlfChl8xMfRTz8Ps7Kk6BxrnOgZmod3n0t0HL118hgrS/zOsV7/D7+yWFYEDoFD4JAWCfJ+jq2uDWNfk+ocEqhzvL7cjjvdX77/gYOJC6MYQsmExYaD6pxIIcPoxuscsVkM0UIKGcbrVlZC4MjWNroddTFHxm5ZkcHvVqpPnW8/vv7/z18/f7c/+EWO4fXltp87lwid411VTv4kwzHAsZtZg5a16eEYguOoWFPOz36b2ix+DP1clrogFTgEDoFD4LiU888S2jzt6OEY4Pjc7LesSg/HAMfc2rSvSg/HsHiCfDShh0oE0OCCVOAQOASOfjPW55TgaC0jqg84lukZIX3AsdhqEs8HHEteZwTzAcfCV6CRfMCx/L1JGB9wLJ8wH72BY+G2EelDWXCQAQcZcJABBxlwjCAjcIoCX/nCwN8ZUTLIqPBBRnAc1bumZATHUb1rSkZwHNW7pmQEx1G9a0pGcBzVu6ZkxMcxs3h197fZvukw4LJS4SPzY9B0F6Sf8kFGulvZBdeXtN+bG/kh2CJFzfyNysEfn19Z2swydhk23pIXGI5VfFCV5f0cn600GbtUb/aZX28y0uGYWXUykuK4WHsyUuM4KeDtJ2S8y5Rz2B/5kOydQ+CQQDiSf0ikw3nQOQQOGR2HlaWrGdA5ZBwcmZtHb2OvxHH/+MzHQKOuq5dlRUbDka159DneqfP5Cr/l0fNpUN85Vr3sSNJC2oyuulLTKDMYrIUMgX4abjaHVjJWI7y5e3i65vXHw95Vfc+5ZvV3KytwSHscbe5ZZJPqlM2PQPqUYVmR9XFoHvHaxpKdg49gMiwr0gqH5hGpbSzfOfgII2OVZYWPGDLWuubgI4CMFS9I+Rhdxrp3K3wMLWN3/Zb9nNjWH/T0KwHGQMbAnUMLGfRkKyFHRcZ4nUMXGeu82gwHJf332u1xgNLt4tsXDukqtuwFDoFD4BA4BA6BQ+AQOAQOgUMEDoFD4BA4BA7pK38Bb/rLhrgx9A4AAAAASUVORK5CYII=" />
+
   <style>
+    /* ==========================================================================
+       Design Tokens & Base Styles
+       ========================================================================== */
     :root {
       --bg: #F8F9FA;
       --surface: #FFFFFF;
@@ -27,7 +41,7 @@
       --radius-md: 10px;
       --radius-sm: 8px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
     }
 
     * {
@@ -40,14 +54,18 @@
       padding: 0;
       background-color: var(--bg);
       color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       font-size: 15px;
       line-height: 1.45;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     body {
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      padding-top: env(safe-area-inset-top);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
     }
 
     button, input, select {
@@ -63,42 +81,43 @@
       display: none !important;
     }
 
-    /* Container */
+    /* ==========================================================================
+       Layout Container & Sticky Header
+       ========================================================================== */
     .app-shell {
       max-width: 820px;
       margin: 0 auto;
-      padding: 16px 16px 96px;
+      padding: 0 16px calc(92px + env(safe-area-inset-bottom));
     }
 
     @media (min-width: 640px) {
       .app-shell {
-        padding: 24px 24px 96px;
+        padding: 0 24px calc(92px + env(safe-area-inset-bottom));
       }
     }
 
-    /* Header */
     .app-header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 25;
       background: rgba(248, 249, 250, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 12px 0 14px;
-      margin-bottom: 8px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 14px 0 12px;
+      margin-bottom: 10px;
     }
 
     .header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
@@ -198,8 +217,8 @@
     }
 
     .avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 9999px;
       border: 2px solid var(--surface);
       box-shadow: var(--shadow-sm);
@@ -208,52 +227,106 @@
       background: #DBEAFE;
     }
 
-    /* Dropdown Menu */
-    .nav-dropdown {
-      margin-top: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    /* ==========================================================================
+       Slide-out Navigation Drawer
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.38);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
     }
 
-    .nav-dropdown-item {
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 45;
+      width: 270px;
+      max-width: 82vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow-md);
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .drawer-brand {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .drawer-item {
       width: 100%;
       text-align: left;
       border: none;
       background: transparent;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
       font-weight: 500;
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .nav-dropdown-item:hover {
+    .drawer-item:hover {
       background: var(--surface-muted);
       color: var(--text);
     }
 
-    .nav-dropdown-item.active {
+    .drawer-item.active {
       background: var(--accent-soft);
       color: #854D0E;
       font-weight: 600;
     }
 
-    /* Subheader Tabs */
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-subtle);
+      padding-left: 6px;
+    }
+
+    /* Quick View Tabs */
     .sub-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-top: 12px;
     }
 
@@ -283,7 +356,9 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Buttons */
+    /* ==========================================================================
+       Buttons
+       ========================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -336,11 +411,33 @@
       background: var(--danger-soft);
     }
 
-    /* Cards */
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       Item Cards & List
+       ========================================================================== */
     .stack {
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .items-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .items-count-text {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
     }
 
     .item-card {
@@ -348,19 +445,17 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px;
-      transition: opacity 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
 
     .item-card:hover {
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
 
     .item-card.locked {
-      opacity: 0.45;
-    }
-
-    .item-card.locked .item-thumb {
-      filter: grayscale(100%);
+      opacity: 0.42;
+      filter: grayscale(0.85);
     }
 
     .item-upper {
@@ -510,9 +605,9 @@
       padding: 8px 12px;
       border-radius: var(--radius-sm);
       background: var(--surface-muted);
-      border: 1px solid #EEF0F3;
+      border: 1px solid var(--border);
       font-size: 12.5px;
-      color: var(--text-subtle);
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -549,7 +644,9 @@
       border-color: var(--accent-border);
     }
 
-    /* Home KPIs */
+    /* ==========================================================================
+       Home Dashboard & Savings Planner
+       ========================================================================== */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -567,6 +664,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px;
+      box-shadow: var(--shadow-sm);
     }
 
     .kpi-label {
@@ -578,7 +676,7 @@
 
     .kpi-value {
       margin: 0;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
@@ -590,12 +688,12 @@
       color: var(--text-subtle);
     }
 
-    /* Planner Panel */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 18px;
+      box-shadow: var(--shadow-sm);
     }
 
     .controls-grid {
@@ -685,8 +783,8 @@
     input[type="range"].timeline-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 9999px;
       background: var(--accent);
       border: 3px solid #FFFFFF;
@@ -695,8 +793,8 @@
     }
 
     input[type="range"].timeline-slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 9999px;
       background: var(--accent);
       border: 3px solid #FFFFFF;
@@ -727,7 +825,12 @@
       color: var(--text);
     }
 
-    /* Empty state */
+    .leftover-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0 2px 12px;
+    }
+
     .empty-state {
       background: var(--surface);
       border: 1px dashed #D1D5DB;
@@ -738,18 +841,9 @@
       font-size: 14px;
     }
 
-    /* Floating Add Button on mobile */
-    .fab-add {
-      position: fixed;
-      right: 20px;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      z-index: 15;
-      border-radius: 9999px;
-      padding: 13px 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
-    }
-
-    /* Modal */
+    /* ==========================================================================
+       Modals & Toast
+       ========================================================================== */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -793,14 +887,14 @@
       gap: 14px;
     }
 
-    .form-row-3 {
+    .form-row-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
     @media (min-width: 440px) {
-      .form-row-3 {
+      .form-row-grid {
         grid-template-columns: 1.1fr 1fr 0.8fr 0.9fr;
       }
     }
@@ -884,10 +978,9 @@
     .divider {
       height: 1px;
       background: var(--border);
-      margin: 14px 0;
+      margin: 4px 0;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -904,6 +997,10 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -912,30 +1009,66 @@
   </style>
 </head>
 <body>
+  <!-- Slide-out Navigation Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="navDrawer" class="nav-drawer" aria-label="Main navigation">
+    <div class="drawer-head">
+      <span class="drawer-brand">Shop list</span>
+      <button id="closeDrawerBtn" type="button" class="icon-btn" aria-label="Close navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <button type="button" class="drawer-item" data-view="home">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+      </svg>
+      Home
+    </button>
+
+    <button type="button" class="drawer-item active" data-view="items">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+        <line x1="8" y1="9" x2="16" y2="9"></line>
+        <line x1="8" y1="13" x2="16" y2="13"></line>
+        <line x1="8" y1="17" x2="12" y2="17"></line>
+      </svg>
+      Items
+    </button>
+
+    <div class="drawer-footer">
+      Stored locally on this device
+    </div>
+  </aside>
+
   <div class="app-shell">
-    <!-- Header -->
+    <!-- Sticky Header -->
     <header class="app-header">
       <div class="header-row">
         <div class="header-left">
-          <button id="menuToggleBtn" type="button" class="icon-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <button id="menuToggleBtn" type="button" class="icon-btn" aria-label="Open navigation menu" aria-expanded="false">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="4" y1="6" x2="20" y2="6"></line>
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <line x1="4" y1="18" x2="20" y2="18"></line>
             </svg>
           </button>
-          <h1 id="pageTitle" class="page-title">My order list</h1>
+          <h1 id="pageTitle" class="page-title">Shop list</h1>
         </div>
 
         <div class="header-right">
           <div class="currency-toggle" role="group" aria-label="Display currency">
-            <button id="currEurBtn" type="button" class="currency-btn active" data-currency="EUR">€</button>
-            <button id="currGbpBtn" type="button" class="currency-btn" data-currency="GBP">£</button>
+            <button id="currEurBtn" type="button" class="currency-btn" data-currency="EUR">€</button>
+            <button id="currGbpBtn" type="button" class="currency-btn active" data-currency="GBP">£</button>
           </div>
 
           <span class="settings-dot-wrap">
-            <button id="settingsBtn" type="button" class="icon-btn icon-btn-circle" aria-label="Settings and data backup" title="Settings &amp; Backup">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CA8A04" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <button id="settingsBtn" type="button" class="icon-btn icon-btn-circle" aria-label="Settings and backup" title="Settings &amp; Backup">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EAB308" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                 <polyline points="14 2 14 8 20 8"></polyline>
                 <line x1="8" y1="13" x2="16" y2="13"></line>
@@ -958,47 +1091,31 @@
         </div>
       </div>
 
-      <!-- Slide-down Hamburger Menu -->
-      <nav id="navDropdown" class="nav-dropdown hidden" aria-label="Primary navigation">
-        <button type="button" class="nav-dropdown-item" data-view="home">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 10.5L12 3l9 7.5"></path>
-            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
-          </svg>
-          Home (Savings overview)
-        </button>
-        <button type="button" class="nav-dropdown-item active" data-view="items">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-            <line x1="8" y1="9" x2="16" y2="9"></line>
-            <line x1="8" y1="13" x2="16" y2="13"></line>
-            <line x1="8" y1="17" x2="12" y2="17"></line>
-          </svg>
-          Items (My order list)
-        </button>
-      </nav>
-
-      <!-- Quick view tabs -->
+      <!-- Quick View Switcher -->
       <div class="sub-bar">
         <div class="view-tabs" role="tablist">
           <button id="tabHomeBtn" type="button" class="view-tab" role="tab" aria-selected="false" data-view="home">Home</button>
-          <button id="tabItemsBtn" type="button" class="view-tab active" role="tab" aria-selected="true" data-view="items">Items (<span id="itemCountBadge">3</span>)</button>
+          <button id="tabItemsBtn" type="button" class="view-tab active" role="tab" aria-selected="true" data-view="items">Items (<span id="itemCountBadge">0</span>)</button>
         </div>
-
-        <button id="headerAddBtn" type="button" class="btn btn-primary">+ Add Item</button>
       </div>
     </header>
 
-    <!-- View 1: Items (Shopping List) -->
+    <!-- View: Items (Shopping List) -->
     <main id="viewItems">
+      <div class="items-toolbar">
+        <p id="itemsSummaryText" class="items-count-text">0 items</p>
+        <button id="addItemBtn" type="button" class="btn btn-primary">+ Add Item</button>
+      </div>
+
       <div id="itemsList" class="stack"></div>
+
       <div id="itemsEmpty" class="empty-state hidden">
-        <p style="margin: 0 0 12px;">Your order list is empty.</p>
+        <p style="margin: 0 0 12px;">Your shopping list is empty.</p>
         <button id="emptyAddBtn" type="button" class="btn btn-accent">+ Add your first item</button>
       </div>
     </main>
 
-    <!-- View 2: Home (Dashboard & Savings Timeline) -->
+    <!-- View: Home (Dashboard & Savings Timeline) -->
     <main id="viewHome" class="hidden">
       <section class="kpi-grid" aria-label="Summary metrics">
         <div class="kpi-card">
@@ -1007,19 +1124,19 @@
           <p id="kpiUniqueItems" class="kpi-sub">0 unique</p>
         </div>
         <div class="kpi-card">
-          <p class="kpi-label">Total List Price</p>
-          <p id="kpiTotalPrice" class="kpi-value">€0</p>
+          <p class="kpi-label">Total Current Cost</p>
+          <p id="kpiTotalPrice" class="kpi-value">£0</p>
           <p class="kpi-sub">Today's prices</p>
         </div>
         <div class="kpi-card">
-          <p class="kpi-label">Future Price</p>
-          <p id="kpiFuturePrice" class="kpi-value" style="color:#CA8A04;">€0</p>
+          <p class="kpi-label">Future Cost</p>
+          <p id="kpiFuturePrice" class="kpi-value" style="color:#CA8A04;">£0</p>
           <p id="kpiFutureSub" class="kpi-sub">with inflation</p>
         </div>
         <div class="kpi-card">
-          <p class="kpi-label">Est. Time to Save</p>
+          <p class="kpi-label">Time to Buy All</p>
           <p id="kpiTimeToSave" class="kpi-value" style="color:#059669;">--</p>
-          <p id="kpiTimeSub" class="kpi-sub">to buy all items</p>
+          <p id="kpiTimeSub" class="kpi-sub">based on savings</p>
         </div>
       </section>
 
@@ -1027,23 +1144,23 @@
         <div class="controls-grid">
           <div>
             <label for="monthlySavingsInput" class="field-label">
-              Monthly Savings (<span id="monthlyCurrLabel">€</span> / month)
+              Monthly Savings (<span id="monthlyCurrLabel">£</span> / month)
             </label>
             <div class="input-prefix-wrap">
-              <span id="monthlyCurrSym" class="input-prefix">€</span>
-              <input id="monthlySavingsInput" type="number" min="0" step="10" class="input input-with-prefix" value="500" />
+              <span id="monthlyCurrSym" class="input-prefix">£</span>
+              <input id="monthlySavingsInput" type="number" min="0" step="10" class="input input-with-prefix" value="417.75" />
             </div>
           </div>
           <div>
             <label for="inflationInput" class="field-label">Annual Inflation (%)</label>
-            <input id="inflationInput" type="number" min="0" max="100" step="0.1" class="input" value="3.5" />
+            <input id="inflationInput" type="number" min="0" max="100" step="0.1" class="input" value="3" />
           </div>
         </div>
 
         <div class="slider-block">
           <div class="slider-header">
-            <span>Timeline: <strong id="timelineLabel">12 months (1 yr)</strong></span>
-            <span>Saved: <strong id="timelineSaved">€6,000</strong></span>
+            <span>Timeline: <strong id="timelineLabel">12 months (1 yr 0 mo)</strong></span>
+            <span>Saved: <strong id="timelineSaved">£5,013</strong></span>
           </div>
           <input id="timelineSlider" type="range" min="1" max="60" step="1" value="12" class="timeline-slider" aria-label="Savings timeline in months" />
           <div class="slider-scale">
@@ -1061,12 +1178,10 @@
         <h2 class="section-title">Purchase Availability (cheapest first)</h2>
         <span id="availabilityBadge" class="badge badge-amber">0 of 0 affordable</span>
       </div>
+      <p id="leftoverBudgetText" class="leftover-note"></p>
       <div id="timelineItemsList" class="stack"></div>
     </main>
   </div>
-
-  <!-- Floating Add Button on Items View -->
-  <button id="fabAddBtn" type="button" class="btn btn-primary fab-add">+ Add Item</button>
 
   <!-- Add / Edit Item Modal -->
   <div id="itemModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
@@ -1086,19 +1201,19 @@
 
         <div>
           <label for="itemNameInput" class="field-label">Item Name *</label>
-          <input id="itemNameInput" type="text" class="input" required placeholder="e.g., Mechanical Keyboard" />
+          <input id="itemNameInput" type="text" class="input" required placeholder="e.g., Double/King Bed Frame" />
         </div>
 
-        <div class="form-row-3">
+        <div class="form-row-grid">
           <div>
-            <label for="itemPriceInput" class="field-label">Price *</label>
-            <input id="itemPriceInput" type="number" class="input" required min="0.01" step="0.01" placeholder="150" />
+            <label for="itemPriceInput" class="field-label">Unit Price *</label>
+            <input id="itemPriceInput" type="number" class="input" required min="0" step="0.01" placeholder="150" />
           </div>
           <div>
             <label for="itemCurrencyInput" class="field-label">Currency</label>
             <select id="itemCurrencyInput" class="select">
-              <option value="EUR">EUR (€)</option>
               <option value="GBP">GBP (£)</option>
+              <option value="EUR">EUR (€)</option>
             </select>
           </div>
           <div>
@@ -1107,7 +1222,7 @@
           </div>
           <div>
             <label for="itemUnitInput" class="field-label">Unit</label>
-            <input id="itemUnitInput" type="text" class="input" placeholder="pcs, ctn" />
+            <input id="itemUnitInput" type="text" class="input" placeholder="pcs, set" />
           </div>
         </div>
 
@@ -1137,7 +1252,7 @@
           </div>
 
           <p class="hint-text">
-            You can paste an image URL from Google Images, press <strong>Ctrl+V</strong> with a copied image, or upload a photo (compressed and stored locally).
+            Paste an image URL, press <strong>Ctrl+V</strong> with a copied image, or upload a photo (compressed to max 320px for local storage).
           </p>
         </div>
 
@@ -1164,7 +1279,7 @@
 
       <div class="form-stack">
         <div>
-          <label for="exchangeRateInput" class="field-label">Exchange Rate (1 EUR to GBP)</label>
+          <label for="exchangeRateInput" class="field-label">Exchange Rate (1 EUR → GBP)</label>
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="font-size:13px; color:var(--text-muted); white-space:nowrap;">1 € =</span>
             <input id="exchangeRateInput" type="number" min="0.01" step="0.0001" class="input" value="0.8355" />
@@ -1173,9 +1288,9 @@
           <p class="hint-text" style="margin-top:4px;">Default rate: 1 EUR = 0.8355 GBP.</p>
         </div>
 
-        <div class="divider" style="margin:4px 0;"></div>
+        <div class="divider"></div>
 
-        <p class="hint-text">Export your list and settings as JSON, or import a previous backup file.</p>
+        <p class="hint-text">Export your list and settings as JSON, or import a backup file.</p>
 
         <button id="exportJsonBtn" type="button" class="btn btn-accent" style="width:100%;">Export JSON Backup</button>
 
@@ -1184,110 +1299,80 @@
           <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
         </label>
 
-        <button id="resetDataBtn" type="button" class="btn btn-danger-ghost" style="width:100%;">Reset to Sample Data</button>
+        <button id="resetDataBtn" type="button" class="btn btn-danger-ghost" style="width:100%;">Reset to Sample Items</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
 
   <script>
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'order_list_savings_planner_v3';
+      var STORAGE_KEY = 'shop_list_app_v1';
       var DEFAULT_RATE = 0.8355;
 
-      // Crisp embedded SVG data-URI thumbnails (zero broken images offline)
-      function makeSvgThumb(bg, fg, label, shape) {
-        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
-          '<rect width="160" height="160" rx="18" fill="' + bg + '"/>' +
-          shape +
-          '<text x="80" y="138" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="' + fg + '">' + label + '</text>' +
-          '</svg>';
-        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-      }
-
-      var THUMB_RESISTOR = makeSvgThumb(
-        '#FEF3C7', '#92400E', '3kΩ 1/4W',
-        '<line x1="20" y1="68" x2="140" y2="68" stroke="#6B7280" stroke-width="6" stroke-linecap="round"/>' +
-        '<rect x="44" y="48" width="72" height="40" rx="12" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>' +
-        '<rect x="58" y="48" width="8" height="40" fill="#EA580C"/>' +
-        '<rect x="74" y="48" width="8" height="40" fill="#1F2937"/>' +
-        '<rect x="90" y="48" width="8" height="40" fill="#DC2626"/>'
+      // Inline SVG fallback so broken or empty images never show broken icons
+      var FALLBACK_THUMB = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
+          '<rect width="160" height="160" rx="18" fill="#F3F4F6"/>' +
+          '<rect x="46" y="42" width="68" height="54" rx="8" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="3"/>' +
+          '<circle cx="66" cy="60" r="6" fill="#9CA3AF"/>' +
+          '<path d="M52 88l20-20 14 14 10-10 12 16H52z" fill="#9CA3AF"/>' +
+          '<text x="80" y="136" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="600" fill="#6B7280">No Image</text>' +
+        '</svg>'
       );
 
-      var THUMB_LAMP = makeSvgThumb(
-        '#E0F2FE', '#075985', '1944 Lamp',
-        '<path d="M58 58c0-14 10-24 22-24s22 10 22 24v28H58V58z" fill="#BAE6FD" stroke="#0369A1" stroke-width="3"/>' +
-        '<circle cx="80" cy="64" r="10" fill="#FDE047"/>' +
-        '<rect x="50" y="86" width="60" height="14" rx="5" fill="#0C4A6E"/>' +
-        '<rect x="64" y="26" width="32" height="8" rx="4" fill="#0369A1"/>'
-      );
-
-      var THUMB_CAKE = makeSvgThumb(
-        '#FCE7F3', '#9D174D', '13" Cake',
-        '<rect x="34" y="64" width="92" height="42" rx="10" fill="#FBCFE8" stroke="#DB2777" stroke-width="3"/>' +
-        '<path d="M34 74c10 10 20 0 30 10s20 0 30 10 20 0 32-10V64H34v10z" fill="#FFFFFF"/>' +
-        '<circle cx="56" cy="56" r="7" fill="#1E3A8A"/>' +
-        '<circle cx="80" cy="54" r="7" fill="#1E3A8A"/>' +
-        '<circle cx="104" cy="56" r="7" fill="#1E3A8A"/>'
-      );
-
-      var FALLBACK_THUMB = makeSvgThumb(
-        '#F3F4F6', '#6B7280', 'No Image',
-        '<rect x="46" y="42" width="68" height="54" rx="8" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="3"/>' +
-        '<circle cx="66" cy="60" r="6" fill="#9CA3AF"/>' +
-        '<path d="M52 88l20-20 14 14 10-10 12 16H52z" fill="#9CA3AF"/>'
-      );
-
-      function getDefaultItems() {
+      function getSampleItems() {
         return [
           {
-            id: 'item-1',
-            name: '3k Resistor 1/4W',
-            unitPrice: 3500,
-            currency: 'EUR',
-            quantity: 2,
-            unit: 'pcs',
-            status: 'The product is not available now',
-            image: THUMB_RESISTOR
-          },
-          {
-            id: 'item-2',
-            name: '1944 olden lamp',
-            unitPrice: 150,
-            currency: 'EUR',
-            quantity: 2,
-            unit: 'ctn',
-            status: 'No information',
-            image: THUMB_LAMP
-          },
-          {
-            id: 'item-3',
-            name: '13inch of cake',
-            unitPrice: 500,
-            currency: 'EUR',
+            id: '1',
+            name: 'Double/King Bed Frame',
+            unitPrice: 320,
+            currency: 'GBP',
             quantity: 1,
-            unit: '',
-            status: 'No information',
-            image: THUMB_CAKE
+            unit: 'pcs',
+            status: 'Master Bedroom | Brand New',
+            image: FALLBACK_THUMB
+          },
+          {
+            id: '2',
+            name: 'Double/King Mattress',
+            unitPrice: 450,
+            currency: 'GBP',
+            quantity: 1,
+            unit: 'pcs',
+            status: 'Master Bedroom | Brand New',
+            image: FALLBACK_THUMB
+          },
+          {
+            id: '3',
+            name: 'Microwave',
+            unitPrice: 95,
+            currency: 'GBP',
+            quantity: 1,
+            unit: 'pcs',
+            status: 'Small Appliances | Brand New',
+            image: FALLBACK_THUMB
           }
         ];
       }
 
       var state = {
-        items: getDefaultItems(),
+        items: getSampleItems(),
         activeView: 'items',
-        displayCurrency: 'EUR',
+        displayCurrency: 'GBP',
         exchangeRate: DEFAULT_RATE,
         monthlySavingsEur: 500,
-        inflationRate: 3.5,
+        inflationRate: 3,
         timelineMonths: 12
       };
 
       var toastTimer = null;
+      var resetConfirmArmed = false;
+      var resetConfirmTimer = null;
 
       function $(id) {
         return document.getElementById(id);
@@ -1317,7 +1402,23 @@
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           el.classList.remove('show');
-        }, 2200);
+        }, 2300);
+      }
+
+      // Normalize imported or stored items with schema fallbacks
+      function normalizeItem(it, idx) {
+        var rawPrice = it.unitPrice !== undefined ? it.unitPrice : it.price;
+        var rawQty = it.quantity !== undefined ? it.quantity : it.qty;
+        return {
+          id: String(it.id || ('item-' + Date.now() + '-' + idx)),
+          name: String(it.name || 'Unnamed item'),
+          unitPrice: Math.max(0, Number(rawPrice) || 0),
+          currency: it.currency === 'EUR' ? 'EUR' : 'GBP',
+          quantity: Math.max(1, parseInt(rawQty, 10) || 1),
+          unit: String(it.unit || ''),
+          status: String(it.status || 'No information'),
+          image: String(it.image || FALLBACK_THUMB)
+        };
       }
 
       function loadState() {
@@ -1326,31 +1427,18 @@
           if (!raw) return;
           var parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.items)) {
-            state.items = parsed.items.map(function (it, idx) {
-              return {
-                id: String(it.id || ('item-' + Date.now() + '-' + idx)),
-                name: String(it.name || 'Unnamed item'),
-                unitPrice: Math.max(0, Number(it.unitPrice) || 0),
-                currency: it.currency === 'GBP' ? 'GBP' : 'EUR',
-                quantity: Math.max(1, parseInt(it.quantity, 10) || 1),
-                unit: String(it.unit || ''),
-                status: String(it.status || 'No information'),
-                image: String(it.image || FALLBACK_THUMB)
-              };
-            });
+            state.items = parsed.items.map(normalizeItem);
           }
-          if (parsed.displayCurrency === 'GBP' || parsed.displayCurrency === 'EUR') {
+          if (parsed.displayCurrency === 'EUR' || parsed.displayCurrency === 'GBP') {
             state.displayCurrency = parsed.displayCurrency;
           }
-          if (Number(parsed.exchangeRate) > 0) {
-            state.exchangeRate = Number(parsed.exchangeRate);
-          }
-          if (Number(parsed.monthlySavingsEur) >= 0) {
-            state.monthlySavingsEur = Number(parsed.monthlySavingsEur);
-          }
-          if (Number(parsed.inflationRate) >= 0) {
-            state.inflationRate = Number(parsed.inflationRate);
-          }
+          var rate = Number(parsed.exchangeRate !== undefined ? parsed.exchangeRate : parsed.fxRate);
+          if (rate > 0) state.exchangeRate = rate;
+
+          var savings = Number(parsed.monthlySavingsEur !== undefined ? parsed.monthlySavingsEur : parsed.monthlySaving);
+          if (!isNaN(savings) && savings >= 0) state.monthlySavingsEur = savings;
+
+          if (Number(parsed.inflationRate) >= 0) state.inflationRate = Number(parsed.inflationRate);
           if (Number(parsed.timelineMonths) >= 1) {
             state.timelineMonths = Math.min(60, Math.max(1, parseInt(parsed.timelineMonths, 10)));
           }
@@ -1371,12 +1459,12 @@
           }));
         } catch (err) {
           console.warn('Could not write localStorage:', err);
-          showToast('Storage full: try a smaller image');
+          showToast('Storage full: try a smaller photo');
         }
       }
 
       function currSymbol(curr) {
-        return curr === 'GBP' ? '£' : '€';
+        return curr === 'EUR' ? '€' : '£';
       }
 
       function convert(amount, fromCurr, toCurr) {
@@ -1395,12 +1483,18 @@
         });
       }
 
-      function formatDuration(months) {
+      function formatTimelineLabel(months) {
+        var y = Math.floor(months / 12);
+        var m = months % 12;
+        return months + ' month' + (months === 1 ? '' : 's') + ' (' + y + ' yr ' + m + ' mo)';
+      }
+
+      function formatShortDuration(months) {
         if (months < 12) return months + ' mo' + (months === 1 ? '' : 's');
         var y = Math.floor(months / 12);
         var m = months % 12;
         if (m === 0) return y + ' yr' + (y === 1 ? '' : 's');
-        return y + ' yr' + (y === 1 ? '' : 's') + ' ' + m + ' mo';
+        return y + ' yr ' + m + ' mo';
       }
 
       function applyInflation(baseAmount, months) {
@@ -1419,34 +1513,30 @@
         return Infinity;
       }
 
+      // Navigation Drawer
+      function setDrawerOpen(open) {
+        var drawer = $('navDrawer');
+        var backdrop = $('drawerBackdrop');
+        var menuBtn = $('menuToggleBtn');
+        if (!drawer || !backdrop || !menuBtn) return;
+        drawer.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+
       function syncCurrencyControls() {
         var eurBtn = $('currEurBtn');
         var gbpBtn = $('currGbpBtn');
-        if (state.displayCurrency === 'EUR') {
-          eurBtn.classList.add('active');
-          gbpBtn.classList.remove('active');
-        } else {
-          gbpBtn.classList.add('active');
-          eurBtn.classList.remove('active');
+        if (eurBtn && gbpBtn) {
+          eurBtn.classList.toggle('active', state.displayCurrency === 'EUR');
+          gbpBtn.classList.toggle('active', state.displayCurrency === 'GBP');
         }
         var sym = currSymbol(state.displayCurrency);
-        $('monthlyCurrLabel').textContent = sym;
-        $('monthlyCurrSym').textContent = sym;
+        if ($('monthlyCurrLabel')) $('monthlyCurrLabel').textContent = sym;
+        if ($('monthlyCurrSym')) $('monthlyCurrSym').textContent = sym;
         var convertedMonthly = convert(state.monthlySavingsEur, 'EUR', state.displayCurrency);
-        $('monthlySavingsInput').value = Math.round(convertedMonthly * 100) / 100;
-      }
-
-      function toggleNavMenu(forceOpen) {
-        var menu = $('navDropdown');
-        var btn = $('menuToggleBtn');
-        var isHidden = menu.classList.contains('hidden');
-        var open = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
-        if (open) {
-          menu.classList.remove('hidden');
-          btn.setAttribute('aria-expanded', 'true');
-        } else {
-          menu.classList.add('hidden');
-          btn.setAttribute('aria-expanded', 'false');
+        if ($('monthlySavingsInput')) {
+          $('monthlySavingsInput').value = Math.round(convertedMonthly * 100) / 100;
         }
       }
 
@@ -1456,37 +1546,39 @@
 
         $('viewHome').classList.toggle('hidden', !isHome);
         $('viewItems').classList.toggle('hidden', isHome);
-        $('fabAddBtn').classList.toggle('hidden', isHome);
-        $('pageTitle').textContent = isHome ? 'Savings overview' : 'My order list';
 
         $('tabHomeBtn').classList.toggle('active', isHome);
         $('tabHomeBtn').setAttribute('aria-selected', String(isHome));
         $('tabItemsBtn').classList.toggle('active', !isHome);
         $('tabItemsBtn').setAttribute('aria-selected', String(!isHome));
 
-        var menuItems = document.querySelectorAll('.nav-dropdown-item');
-        for (var i = 0; i < menuItems.length; i++) {
-          var mv = menuItems[i].getAttribute('data-view');
-          menuItems[i].classList.toggle('active', mv === state.activeView);
+        var drawerItems = document.querySelectorAll('.drawer-item');
+        for (var i = 0; i < drawerItems.length; i++) {
+          var v = drawerItems[i].getAttribute('data-view');
+          drawerItems[i].classList.toggle('active', v === state.activeView);
         }
 
-        toggleNavMenu(false);
+        setDrawerOpen(false);
         renderAll();
       }
 
+      // Render Items View
       function renderItems() {
         var listEl = $('itemsList');
         var emptyEl = $('itemsEmpty');
-        $('itemCountBadge').textContent = String(state.items.length);
+        var count = state.items.length;
 
-        if (state.items.length === 0) {
+        $('itemCountBadge').textContent = String(count);
+        $('itemsSummaryText').textContent = count + ' item' + (count === 1 ? '' : 's') + ' in list';
+
+        if (count === 0) {
           listEl.innerHTML = '';
           emptyEl.classList.remove('hidden');
           return;
         }
         emptyEl.classList.add('hidden');
 
-        var html = state.items.map(function (item) {
+        listEl.innerHTML = state.items.map(function (item) {
           var unitDisp = convert(item.unitPrice, item.currency, state.displayCurrency);
           var totalDisp = unitDisp * item.quantity;
           var origNote = item.currency !== state.displayCurrency
@@ -1496,7 +1588,7 @@
           return '' +
             '<article class="item-card" data-id="' + escapeHtml(item.id) + '">' +
               '<div class="item-upper">' +
-                '<img class="item-thumb" src="' + escapeHtml(safeImageSrc(item.image)) + '" alt="' + escapeHtml(item.name) + '" />' +
+                '<img class="item-thumb" src="' + escapeHtml(safeImageSrc(item.image)) + '" alt="' + escapeHtml(item.name) + '" loading="lazy" />' +
                 '<div class="item-info">' +
                   '<p class="item-name-line">' +
                     '<span class="muted-label">Item: </span>' +
@@ -1537,17 +1629,10 @@
             '</article>';
         }).join('');
 
-        listEl.innerHTML = html;
-
-        // Attach safe image error fallback
-        var imgs = listEl.querySelectorAll('.item-thumb');
-        for (var i = 0; i < imgs.length; i++) {
-          imgs[i].addEventListener('error', function () {
-            if (this.src !== FALLBACK_THUMB) this.src = FALLBACK_THUMB;
-          });
-        }
+        attachImageFallbacks(listEl);
       }
 
+      // Render Home View
       function renderHome() {
         $('itemCountBadge').textContent = String(state.items.length);
 
@@ -1569,7 +1654,7 @@
         $('kpiUniqueItems').textContent = state.items.length + ' unique';
         $('kpiTotalPrice').textContent = formatMoney(totalBase);
         $('kpiFuturePrice').textContent = formatMoney(futureTotal);
-        $('kpiFutureSub').textContent = 'in ' + formatDuration(months) + ' (' + state.inflationRate + '%/yr)';
+        $('kpiFutureSub').textContent = 'in ' + formatShortDuration(months) + ' (' + state.inflationRate + '%/yr)';
 
         if (goalMonths === 0) {
           $('kpiTimeToSave').textContent = '0 mo';
@@ -1578,20 +1663,22 @@
           $('kpiTimeToSave').textContent = '50+ yrs';
           $('kpiTimeSub').textContent = 'increase savings';
         } else {
-          $('kpiTimeToSave').textContent = formatDuration(goalMonths);
-          $('kpiTimeSub').textContent = goalMonths + ' mo w/ inflation';
+          $('kpiTimeToSave').textContent = formatShortDuration(goalMonths);
+          $('kpiTimeSub').textContent = goalMonths + ' months total';
         }
 
-        $('timelineLabel').textContent = months + ' mo' + (months === 1 ? '' : 's') + ' (' + formatDuration(months) + ')';
+        $('timelineLabel').textContent = formatTimelineLabel(months);
         $('timelineSaved').textContent = formatMoney(savedBudget);
 
         var timelineList = $('timelineItemsList');
         if (state.items.length === 0) {
-          $('availabilityBadge').textContent = '0 of 0 affordable';
+          $('availabilityBadge').textContent = '0 of 0 affordable in ' + months + ' mo';
+          $('leftoverBudgetText').textContent = '';
           timelineList.innerHTML = '<div class="empty-state">Add items in the <strong>Items</strong> view to plan your purchases.</div>';
           return;
         }
 
+        // Greedy Purchase Visualizer: smallest total item cost first
         var sorted = state.items.map(function (item) {
           var unitDisp = convert(item.unitPrice, item.currency, state.displayCurrency);
           var baseTotal = unitDisp * item.quantity;
@@ -1609,7 +1696,7 @@
         var remaining = savedBudget;
         var affordableCount = 0;
 
-        var cards = sorted.map(function (entry) {
+        timelineList.innerHTML = sorted.map(function (entry) {
           var ok = remaining >= entry.inflatedTotal;
           var shortfall = 0;
           if (ok) {
@@ -1617,13 +1704,12 @@
             affordableCount++;
           } else {
             shortfall = entry.inflatedTotal - remaining;
-            remaining = 0;
           }
 
           return '' +
             '<article class="item-card ' + (ok ? '' : 'locked') + '">' +
               '<div class="item-upper">' +
-                '<img class="item-thumb" src="' + escapeHtml(safeImageSrc(entry.item.image)) + '" alt="' + escapeHtml(entry.item.name) + '" />' +
+                '<img class="item-thumb" src="' + escapeHtml(safeImageSrc(entry.item.image)) + '" alt="' + escapeHtml(entry.item.name) + '" loading="lazy" />' +
                 '<div class="item-info">' +
                   '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
                     '<p class="item-name-line">' +
@@ -1632,7 +1718,7 @@
                     '</p>' +
                     (ok
                       ? '<span class="badge badge-ok">Affordable</span>'
-                      : '<span class="badge badge-locked">Locked</span>') +
+                      : '<span class="badge badge-locked">Not yet</span>') +
                   '</div>' +
                   '<p class="item-price-line">' +
                     'Today: <span class="item-price-strong">' + escapeHtml(formatMoney(entry.baseTotal)) + '</span>' +
@@ -1646,19 +1732,25 @@
               '</div>' +
               '<div class="item-status-bar">' +
                 '<span>' + (ok
-                  ? 'Covered by your ' + escapeHtml(formatDuration(months)) + ' budget.'
-                  : 'Need ' + escapeHtml(formatMoney(shortfall)) + ' more within ' + escapeHtml(formatDuration(months)) + '.') + '</span>' +
+                  ? 'Covered by your ' + escapeHtml(formatShortDuration(months)) + ' budget.'
+                  : 'Need ' + escapeHtml(formatMoney(shortfall)) + ' more to include this item.') + '</span>' +
               '</div>' +
             '</article>';
         }).join('');
 
-        timelineList.innerHTML = cards;
-        $('availabilityBadge').textContent = affordableCount + ' of ' + sorted.length + ' affordable';
+        $('availabilityBadge').textContent = affordableCount + ' of ' + sorted.length + ' items affordable in ' + months + ' mo';
+        $('leftoverBudgetText').textContent = 'Remaining leftover budget: ' + formatMoney(remaining);
 
-        var imgs = timelineList.querySelectorAll('.item-thumb');
-        for (var j = 0; j < imgs.length; j++) {
-          imgs[j].addEventListener('error', function () {
-            if (this.src !== FALLBACK_THUMB) this.src = FALLBACK_THUMB;
+        attachImageFallbacks(timelineList);
+      }
+
+      function attachImageFallbacks(container) {
+        var imgs = container.querySelectorAll('.item-thumb');
+        for (var i = 0; i < imgs.length; i++) {
+          imgs[i].addEventListener('error', function () {
+            if (this.src !== FALLBACK_THUMB) {
+              this.src = FALLBACK_THUMB;
+            }
           });
         }
       }
@@ -1672,7 +1764,7 @@
         }
       }
 
-      // Item Modal
+      // Add / Edit Item Modal
       function updateModalPreview(url) {
         $('itemImagePreview').src = safeImageSrc(url);
       }
@@ -1692,7 +1784,7 @@
           $('itemQtyInput').value = found.quantity;
           $('itemUnitInput').value = found.unit;
           $('itemStatusInput').value = found.status === 'No information' ? '' : found.status;
-          $('itemImageUrlInput').value = found.image || '';
+          $('itemImageUrlInput').value = found.image === FALLBACK_THUMB ? '' : (found.image || '');
           updateModalPreview(found.image || '');
         } else {
           $('itemForm').reset();
@@ -1715,7 +1807,7 @@
         reader.onload = function (evt) {
           var img = new Image();
           img.onload = function () {
-            var maxDim = 220;
+            var maxDim = 320;
             var w = img.width;
             var h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -1731,11 +1823,13 @@
             canvas.width = w;
             canvas.height = h;
             var ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            onDone(canvas.toDataURL('image/jpeg', 0.8));
+            if (ctx) {
+              ctx.drawImage(img, 0, 0, w, h);
+              onDone(canvas.toDataURL('image/jpeg', 0.82));
+            }
           };
           img.onerror = function () {
-            showToast('Could not load image file');
+            showToast('Could not read image file');
           };
           img.src = evt.target.result;
         };
@@ -1743,12 +1837,25 @@
       }
 
       // Settings Modal
+      function disarmResetBtn() {
+        resetConfirmArmed = false;
+        if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+        var btn = $('resetDataBtn');
+        if (btn) {
+          btn.textContent = 'Reset to Sample Items';
+          btn.classList.remove('btn-danger-solid');
+          btn.classList.add('btn-danger-ghost');
+        }
+      }
+
       function openSettingsModal() {
+        disarmResetBtn();
         $('exchangeRateInput').value = String(state.exchangeRate);
         $('settingsModal').classList.remove('hidden');
       }
 
       function closeSettingsModal() {
+        disarmResetBtn();
         $('settingsModal').classList.add('hidden');
       }
 
@@ -1766,12 +1873,12 @@
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
-        a.download = 'shopping-list-backup.json';
+        a.download = 'shop-list-backup.json';
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast('Backup downloaded');
+        showToast('Backup exported');
       }
 
       function importJson(file) {
@@ -1781,35 +1888,32 @@
           try {
             var parsed = JSON.parse(e.target.result);
             if (!parsed || !Array.isArray(parsed.items)) {
-              throw new Error('Invalid backup format');
+              throw new Error('Invalid JSON structure');
             }
-            state.items = parsed.items.map(function (it, idx) {
-              return {
-                id: String(it.id || ('item-' + Date.now() + '-' + idx)),
-                name: String(it.name || 'Unnamed item'),
-                unitPrice: Math.max(0, Number(it.unitPrice) || 0),
-                currency: it.currency === 'GBP' ? 'GBP' : 'EUR',
-                quantity: Math.max(1, parseInt(it.quantity, 10) || 1),
-                unit: String(it.unit || ''),
-                status: String(it.status || 'No information'),
-                image: String(it.image || FALLBACK_THUMB)
-              };
-            });
-            if (parsed.displayCurrency === 'GBP' || parsed.displayCurrency === 'EUR') {
+            state.items = parsed.items.map(normalizeItem);
+
+            if (parsed.displayCurrency === 'EUR' || parsed.displayCurrency === 'GBP') {
               state.displayCurrency = parsed.displayCurrency;
             }
-            if (Number(parsed.exchangeRate) > 0) state.exchangeRate = Number(parsed.exchangeRate);
-            if (Number(parsed.monthlySavingsEur) >= 0) state.monthlySavingsEur = Number(parsed.monthlySavingsEur);
+            var rate = Number(parsed.exchangeRate !== undefined ? parsed.exchangeRate : parsed.fxRate);
+            if (rate > 0) state.exchangeRate = rate;
+
+            var savings = Number(parsed.monthlySavingsEur !== undefined ? parsed.monthlySavingsEur : parsed.monthlySaving);
+            if (!isNaN(savings) && savings >= 0) state.monthlySavingsEur = savings;
+
             if (Number(parsed.inflationRate) >= 0) state.inflationRate = Number(parsed.inflationRate);
-            if (Number(parsed.timelineMonths) >= 1) state.timelineMonths = Math.min(60, Math.max(1, parseInt(parsed.timelineMonths, 10)));
+            if (Number(parsed.timelineMonths) >= 1) {
+              state.timelineMonths = Math.min(60, Math.max(1, parseInt(parsed.timelineMonths, 10)));
+            }
 
             $('exchangeRateInput').value = String(state.exchangeRate);
             $('inflationInput').value = String(state.inflationRate);
             $('timelineSlider').value = String(state.timelineMonths);
+
             saveState();
             renderAll();
             closeSettingsModal();
-            showToast('Backup imported');
+            showToast('Imported ' + state.items.length + ' items');
           } catch (err) {
             showToast('Invalid JSON backup file');
           }
@@ -1817,6 +1921,7 @@
         reader.readAsText(file);
       }
 
+      // Initialize App & Event Listeners
       function init() {
         loadState();
         $('inflationInput').value = String(state.inflationRate);
@@ -1824,12 +1929,15 @@
         $('exchangeRateInput').value = String(state.exchangeRate);
         $('itemImagePreview').src = FALLBACK_THUMB;
 
-        // Header menu toggle
+        // Drawer toggles
         $('menuToggleBtn').addEventListener('click', function () {
-          toggleNavMenu();
+          var isOpen = $('navDrawer').classList.contains('open');
+          setDrawerOpen(!isOpen);
         });
+        $('closeDrawerBtn').addEventListener('click', function () { setDrawerOpen(false); });
+        $('drawerBackdrop').addEventListener('click', function () { setDrawerOpen(false); });
 
-        // View switchers (tabs + dropdown)
+        // View switchers (drawer + quick tabs)
         var viewButtons = document.querySelectorAll('[data-view]');
         for (var i = 0; i < viewButtons.length; i++) {
           viewButtons[i].addEventListener('click', function () {
@@ -1849,12 +1957,11 @@
           renderAll();
         });
 
-        // Add Item triggers
-        $('headerAddBtn').addEventListener('click', function () { openItemModal(''); });
-        $('fabAddBtn').addEventListener('click', function () { openItemModal(''); });
+        // Add Item buttons
+        $('addItemBtn').addEventListener('click', function () { openItemModal(''); });
         $('emptyAddBtn').addEventListener('click', function () { openItemModal(''); });
 
-        // Event delegation for Item Card buttons (+, -, Edit, Delete)
+        // Item card actions (+, -, Edit, Delete)
         $('itemsList').addEventListener('click', function (e) {
           var btn = e.target.closest('button[data-action]');
           if (!btn) return;
@@ -1885,7 +1992,7 @@
           }
         });
 
-        // Home controls
+        // Home view inputs
         $('monthlySavingsInput').addEventListener('input', function () {
           var entered = Math.max(0, Number(this.value) || 0);
           state.monthlySavingsEur = convert(entered, state.displayCurrency, 'EUR');
@@ -1905,7 +2012,7 @@
           renderHome();
         });
 
-        // Item Modal events
+        // Item modal events
         $('closeItemModalBtn').addEventListener('click', closeItemModal);
         $('cancelItemModalBtn').addEventListener('click', closeItemModal);
         $('itemModal').addEventListener('click', function (e) {
@@ -1919,6 +2026,10 @@
 
         $('itemImageUrlInput').addEventListener('input', function () {
           updateModalPreview(this.value);
+        });
+
+        $('itemImagePreview').addEventListener('error', function () {
+          if (this.src !== FALLBACK_THUMB) this.src = FALLBACK_THUMB;
         });
 
         $('clearImageBtn').addEventListener('click', function () {
@@ -1961,13 +2072,13 @@
           var editId = $('editItemId').value;
           var name = $('itemNameInput').value.trim();
           var price = parseFloat($('itemPriceInput').value);
-          var currency = $('itemCurrencyInput').value === 'GBP' ? 'GBP' : 'EUR';
+          var currency = $('itemCurrencyInput').value === 'EUR' ? 'EUR' : 'GBP';
           var qty = Math.max(1, parseInt($('itemQtyInput').value, 10) || 1);
           var unit = $('itemUnitInput').value.trim();
           var status = $('itemStatusInput').value.trim() || 'No information';
           var image = $('itemImageUrlInput').value.trim() || FALLBACK_THUMB;
 
-          if (!name || isNaN(price) || price <= 0) {
+          if (!name || isNaN(price) || price < 0) {
             showToast('Enter a valid name and price');
             return;
           }
@@ -2003,7 +2114,7 @@
           renderAll();
         });
 
-        // Settings Modal events
+        // Settings modal events
         $('settingsBtn').addEventListener('click', openSettingsModal);
         $('closeSettingsModalBtn').addEventListener('click', closeSettingsModal);
         $('settingsModal').addEventListener('click', function (e) {
@@ -2025,12 +2136,22 @@
           this.value = '';
         });
 
+        // Two-step inline confirmation for Reset (no browser confirm() dialog)
         $('resetDataBtn').addEventListener('click', function () {
-          state.items = getDefaultItems();
-          state.displayCurrency = 'EUR';
+          if (!resetConfirmArmed) {
+            resetConfirmArmed = true;
+            this.textContent = 'Tap again to confirm reset';
+            this.classList.remove('btn-danger-ghost');
+            this.classList.add('btn-danger-solid');
+            if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+            resetConfirmTimer = setTimeout(disarmResetBtn, 4000);
+            return;
+          }
+          state.items = getSampleItems();
+          state.displayCurrency = 'GBP';
           state.exchangeRate = DEFAULT_RATE;
           state.monthlySavingsEur = 500;
-          state.inflationRate = 3.5;
+          state.inflationRate = 3;
           state.timelineMonths = 12;
           $('exchangeRateInput').value = String(state.exchangeRate);
           $('inflationInput').value = String(state.inflationRate);
@@ -2038,15 +2159,15 @@
           saveState();
           renderAll();
           closeSettingsModal();
-          showToast('Reset to sample data');
+          showToast('Reset to sample items');
         });
 
-        // Keyboard Escape closes modals
+        // Escape key closes modals & drawer
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
             closeItemModal();
             closeSettingsModal();
-            toggleNavMenu(false);
+            setDrawerOpen(false);
           }
         });
 
